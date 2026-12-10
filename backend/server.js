@@ -37,7 +37,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.get("/", (req, res) => {
     res.json({
         success: true,
-        message: "🚀 VeriSight AI Backend Running"
+        message: "VeriSight AI Backend Running"
     });
 });
 
@@ -55,5 +55,5 @@ app.get("/api/health", (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`🚀 VeriSight AI server running on port ${PORT}`);
+    console.log(`VeriSight AI server running on port ${PORT}`);
 });

@@ -1,607 +1,448 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help &amp; Support | VeriSight AI</title>
 
-    <title>Help & Support | VeriSight AI</title>
+    <!-- Apply the saved theme before the page paints (no flash) -->
+    <script>
+        try {
+            var t = localStorage.getItem("verisight_theme");
+            if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+        } catch (e) { /* storage blocked: stay dark */ }
+    </script>
 
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- CSS: shared shell (sidebar, top bar, buttons) + this page -->
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
     <link rel="stylesheet" href="../../assets/css/support.css">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
 </head>
 
 <body>
 
-<div class="dashboard">
+<div class="app">
 
-    <!-- SIDEBAR -->
+    <div class="overlay" id="overlay"></div>
 
-    <aside class="sidebar" id="sidebar">
+    <!-- ===================================== -->
+    <!-- SIDEBAR (same on every page) -->
+    <!-- ===================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 
-        <div class="sidebar-logo">
-            <div class="logo-icon">
-                <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <span>VeriSight<span class="logo-ai"> AI</span></span>
-        </div>
+        <a href="../dashboard/dashboard.html" class="brand" aria-label="VeriSight AI dashboard">
+            <img src="../../assets/images/verisight-dark.png" alt="">
+            <span>VeriSight AI</span>
+        </a>
 
-        <nav class="sidebar-nav">
-
-            <p class="nav-label">MAIN MENU</p>
-
-            <a href="../dashboard/dashboard.html" class="nav-link">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="../analyzer/analyzer.html" class="nav-link">
-                <i class="fa-solid fa-magnifying-glass-chart"></i>
-                <span>Analyze</span>
-            </a>
-
-            <a href="../history/history.html" class="nav-link">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                <span>History</span>
-            </a>
-
-            <a href="../subscription/subscription.html" class="nav-link">
-                <i class="fa-solid fa-crown"></i>
-                <span>Subscription</span>
-            </a>
-
-            <p class="nav-label">PREFERENCES</p>
-
-            <a href="../settings/settings.html" class="nav-link">
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
-            </a>
-
-            <a href="support.html" class="nav-link active">
-                <i class="fa-solid fa-circle-question"></i>
-                <span>Help & Support</span>
-            </a>
-
+        <nav class="nav">
+            <a href="../dashboard/dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="../analyzer/analyzer.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Analyze</a>
+            <a href="../history/history.html" class="nav-link"><i class="fa-regular fa-clock"></i> History</a>
+            <a href="../subscription/subscription.html" class="nav-link"><i class="fa-regular fa-gem"></i> Subscription</a>
         </nav>
 
-        <div class="sidebar-upgrade">
-            <div class="upgrade-icon">
-                <i class="fa-solid fa-gem"></i>
-            </div>
+        <div class="nav-divider"></div>
 
-            <h3>Unlock Premium</h3>
-            <p>Get unlimited access to advanced detection tools.</p>
+        <nav class="nav">
+            <a href="../settings/settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="support.html" class="nav-link active" aria-current="page"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+        </nav>
 
-            <a href="../subscription/subscription.html">
-                Upgrade Plan <i class="fa-solid fa-arrow-right"></i>
-            </a>
+        <div class="side-upgrade">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h3>Go Premium</h3>
+            <p>Unlock video &amp; document detection, higher limits, and advanced AI features.</p>
+            <a href="../subscription/subscription.html" class="btn btn-white">Upgrade Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
-        <a href="../../index.html" class="logout-link" id="logoutBtn">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Logout</span>
-        </a>
+        <button type="button" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
 
     </aside>
 
+    <!-- ===================================== -->
+    <!-- MAIN AREA -->
+    <!-- ===================================== -->
+    <div class="main">
 
-    <!-- MAIN CONTENT -->
-
-    <main class="main-content">
-
-        <!-- TOPBAR -->
-
+        <!-- TOP BAR (same on every page) -->
         <header class="topbar">
 
-            <button class="menu-btn" id="menuBtn">
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <div class="page-brand">
-                <h2>Help & Support</h2>
-                <p>We're here to help you.</p>
-            </div>
+            <div class="topbar-right">
 
-            <div class="topbar-actions">
-
-                <button class="icon-btn" id="themeToggle">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">
+                    <i class="fa-solid fa-sun"></i>
                     <i class="fa-solid fa-moon"></i>
                 </button>
 
-                <button class="icon-btn notification-btn">
+                <button type="button" class="icon-btn bell has-unread" id="bellBtn" aria-label="Notifications">
                     <i class="fa-regular fa-bell"></i>
-                    <span class="notification-dot"></span>
                 </button>
 
-                <div class="profile">
+                <div class="user">
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" id="topAvatar" aria-hidden="true">D</span>
+                        <span class="user-text">
+                            <span class="user-name" id="topUserName">Daniel</span>
+                            <small id="topUserPlan">Free Plan</small>
+                        </span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
 
-                    <div class="profile-avatar" id="userInitial">D</div>
-
-                    <div class="profile-info">
-                        <h4 id="currentUserName">Daniel</h4>
-                        <p id="currentUserPlan">Free Plan</p>
+                    <div class="user-menu" id="userMenu" hidden>
+                        <div class="user-menu-head">
+                            <strong id="menuFullName">Daniel Okafor</strong>
+                            <small id="menuEmail"></small>
+                        </div>
+                        <a href="../settings/settings.html#profile"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <a href="../settings/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <button type="button" id="menuTheme" class="menu-theme"><i class="fa-solid fa-circle-half-stroke"></i> Switch theme</button>
+                        <button type="button" id="menuLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
                     </div>
-
                 </div>
 
             </div>
-
         </header>
 
+        <!-- ===================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ===================================== -->
+        <main class="content">
 
-        <!-- SUPPORT HERO -->
+            <!-- Hero -->
+            <section class="support-hero">
 
-        <section class="support-hero">
+                <div class="hero-content">
 
-            <div class="hero-content">
+                    <span class="hero-tag"><i class="fa-solid fa-headset"></i> SUPPORT CENTRE</span>
 
-                <span class="hero-tag">
-                    <i class="fa-solid fa-headset"></i>
-                    SUPPORT CENTRE
-                </span>
+                    <h1>How can we <span class="accent">help you?</span></h1>
 
-                <h1>How can we <span>help you?</span></h1>
+                    <p>Find answers, explore helpful resources, or get in touch with our support team.</p>
 
-                <p>
-                    Find answers, explore helpful resources, or get in touch
-                    with our support team.
-                </p>
+                    <form class="support-search" id="heroSearchForm" role="search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="faqSearch" placeholder="Search for help..." autocomplete="off" aria-label="Search for help">
+                        <button type="submit" class="btn btn-primary" id="searchBtn">Search</button>
+                    </form>
 
-                <div class="support-search">
-
-                    <i class="fa-solid fa-magnifying-glass"></i>
-
-                    <input
-                        type="text"
-                        id="faqSearch"
-                        placeholder="Search for help..."
-                    >
-
-                    <button id="searchBtn">Search</button>
-
-                </div>
-
-            </div>
-
-            <div class="hero-decoration">
-                <i class="fa-solid fa-headset"></i>
-            </div>
-
-        </section>
-
-
-        <!-- QUICK SUPPORT CARDS -->
-
-        <section class="support-categories">
-
-            <div class="category-card">
-
-                <div class="category-icon blue">
-                    <i class="fa-solid fa-rocket"></i>
-                </div>
-
-                <h3>Getting Started</h3>
-
-                <p>Learn how to use VeriSight AI and explore its features.</p>
-
-                <a href="#gettingStarted">
-                    Explore Guide <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <div class="category-icon purple">
-                    <i class="fa-solid fa-magnifying-glass-chart"></i>
-                </div>
-
-                <h3>Scanning & Detection</h3>
-
-                <p>Get help with image, video, audio and text analysis.</p>
-
-                <a href="#scanning">
-                    Learn More <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <div class="category-icon orange">
-                    <i class="fa-solid fa-credit-card"></i>
-                </div>
-
-                <h3>Account & Billing</h3>
-
-                <p>Understand subscriptions, plans and account settings.</p>
-
-                <a href="#billing">
-                    View Details <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <div class="category-icon green">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-
-                <h3>Privacy & Security</h3>
-
-                <p>Learn how account security and data privacy work.</p>
-
-                <a href="#privacy">
-                    Learn More <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- FAQ SECTION -->
-
-        <section class="faq-section" id="faq">
-
-            <div class="section-heading">
-                <div>
-                    <span class="section-label">HELP CENTRE</span>
-                    <h2>Frequently Asked Questions</h2>
-                    <p>Find quick answers to common questions.</p>
-                </div>
-            </div>
-
-            <div class="faq-layout">
-
-                <div class="faq-tabs">
-
-                    <button class="faq-tab active" data-category="all">
-                        All Questions
-                    </button>
-
-                    <button class="faq-tab" data-category="gettingStarted">
-                        Getting Started
-                    </button>
-
-                    <button class="faq-tab" data-category="scanning">
-                        Scanning & Detection
-                    </button>
-
-                    <button class="faq-tab" data-category="billing">
-                        Account & Billing
-                    </button>
-
-                    <button class="faq-tab" data-category="privacy">
-                        Privacy & Security
-                    </button>
-
-                </div>
-
-
-                <div class="faq-list" id="faqList">
-
-                    <div class="faq-item" data-category="gettingStarted">
-
-                        <button class="faq-question">
-                            What is VeriSight AI?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                VeriSight AI is a platform being developed to
-                                help users assess whether digital content may
-                                have been generated or manipulated using AI.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="gettingStarted">
-
-                        <button class="faq-question">
-                            How do I get started?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                Create an account, sign in to your dashboard,
-                                and visit the Analyze section to explore the
-                                available detection tools.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="scanning">
-
-                        <button class="faq-question">
-                            What types of content can I analyze?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                VeriSight AI is designed to support image,
-                                video, audio and text analysis. Availability
-                                depends on your subscription plan.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="scanning">
-
-                        <button class="faq-question">
-                            How accurate are AI detection results?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                AI detection tools cannot guarantee perfect
-                                accuracy. Results should be treated as
-                                indicators, not absolute proof of authenticity.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="billing">
-
-                        <button class="faq-question">
-                            What is the difference between Free and Premium?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                The Free plan is designed to provide limited
-                                access to selected tools, while Premium is
-                                planned to unlock additional detection features
-                                and higher usage limits.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="billing">
-
-                        <button class="faq-question">
-                            How can I upgrade my subscription?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                Visit the Subscription page from your dashboard
-                                to review the available plans and upgrade
-                                options.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="privacy">
-
-                        <button class="faq-question">
-                            Is my uploaded content private?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                Please review the platform's privacy policy
-                                before uploading sensitive content. Data
-                                handling and retention details should be
-                                confirmed in the final privacy policy.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-item" data-category="privacy">
-
-                        <button class="faq-question">
-                            How do I secure my account?
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="faq-answer">
-                            <p>
-                                Use a strong, unique password and never share
-                                your login details. Additional security options
-                                will be available as account features are
-                                implemented.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <p class="no-results" id="noResults" hidden>
-                        No matching questions found.
+                    <p class="popular">
+                        Popular:
+                        <button type="button" class="chip" data-search="upgrade">upgrade</button>
+                        <button type="button" class="chip" data-search="password">password</button>
+                        <button type="button" class="chip" data-search="accurate">accuracy</button>
+                        <button type="button" class="chip" data-search="delete">delete account</button>
                     </p>
 
                 </div>
 
-            </div>
+                <!-- Decoration (pure CSS) -->
+                <div class="hero-decoration" aria-hidden="true">
+                    <span class="ring r1"></span>
+                    <span class="ring r2"></span>
+                    <span class="ring r3"></span>
+                    <span class="orb"><i class="fa-solid fa-headset"></i></span>
+                </div>
 
-        </section>
+            </section>
 
+            <!-- Quick support cards: each one opens that part of the FAQ -->
+            <section class="support-categories" aria-label="Help topics">
 
-        <!-- GUIDES -->
+                <a href="#gettingStarted" class="category-card" data-category="gettingStarted">
+                    <span class="category-icon blue"><i class="fa-solid fa-rocket"></i></span>
+                    <h3>Getting Started</h3>
+                    <p>Learn how to use VeriSight AI and explore its features.</p>
+                    <span class="card-link">Explore Guide <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
 
-        <section class="guides-section">
+                <a href="#scanning" class="category-card" data-category="scanning">
+                    <span class="category-icon purple"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                    <h3>Scanning &amp; Detection</h3>
+                    <p>Get help with image, video, audio and text analysis.</p>
+                    <span class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
 
-            <div class="section-heading">
-                <div>
+                <a href="#billing" class="category-card" data-category="billing">
+                    <span class="category-icon orange"><i class="fa-solid fa-credit-card"></i></span>
+                    <h3>Account &amp; Billing</h3>
+                    <p>Understand subscriptions, plans and account settings.</p>
+                    <span class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="#privacy" class="category-card" data-category="privacy">
+                    <span class="category-icon green"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h3>Privacy &amp; Security</h3>
+                    <p>Learn how account security and data privacy work.</p>
+                    <span class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+            </section>
+
+            <!-- FAQ -->
+            <section class="faq-section" id="faq">
+
+                <div class="section-heading">
+                    <span class="section-label">HELP CENTRE</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find quick answers to common questions.</p>
+                </div>
+
+                <div class="faq-layout">
+
+                    <div class="faq-tabs" id="faqTabs" role="group" aria-label="Question topics">
+                        <button type="button" class="faq-tab active" data-category="all" aria-pressed="true">All Questions <span class="count">0</span></button>
+                        <button type="button" class="faq-tab" data-category="gettingStarted" aria-pressed="false">Getting Started <span class="count">0</span></button>
+                        <button type="button" class="faq-tab" data-category="scanning" aria-pressed="false">Scanning &amp; Detection <span class="count">0</span></button>
+                        <button type="button" class="faq-tab" data-category="billing" aria-pressed="false">Account &amp; Billing <span class="count">0</span></button>
+                        <button type="button" class="faq-tab" data-category="privacy" aria-pressed="false">Privacy &amp; Security <span class="count">0</span></button>
+                    </div>
+
+                    <div class="faq-list" id="faqList">
+
+                        <p class="faq-summary" id="faqSummary" aria-live="polite"></p>
+
+                        <!-- ===== Getting Started ===== -->
+                        <div class="faq-item" data-category="gettingStarted">
+                            <button type="button" class="faq-question"><span>What is VeriSight AI?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>VeriSight AI helps you assess whether images, videos, audio and text may have been generated or manipulated using AI. Its results are indicators to help you decide, not absolute proof.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="gettingStarted">
+                            <button type="button" class="faq-question"><span>How do I get started?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Create an account, verify your email, and sign in. Then open the Analyze section, choose the type of content you want to check, and upload a file or paste your text.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="gettingStarted">
+                            <button type="button" class="faq-question"><span>How do I change my name, photo or email?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Open Settings and choose Profile. You can update your name, username, email, phone number and profile picture there, then press Save Changes.</p></div></div>
+                        </div>
+
+                        <!-- ===== Scanning & Detection ===== -->
+                        <div class="faq-item" data-category="scanning">
+                            <button type="button" class="faq-question"><span>What types of content can I analyze?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>VeriSight AI supports image, video, audio and text analysis. The Free plan covers images and audio. Premium adds video and document (text, PDF and DOCX) detection.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="scanning">
+                            <button type="button" class="faq-question"><span>How accurate are AI detection results?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>AI detection tools cannot guarantee perfect accuracy. Treat results as indicators, not absolute proof of authenticity. Higher-quality original files usually give clearer results.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="scanning">
+                            <button type="button" class="faq-question"><span>Which file formats and sizes are supported?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Images: JPG, JPEG, PNG and WEBP up to 20 MB. Video: MP4, MOV, AVI, WEBM and MKV up to 100 MB. Audio: MP3, WAV, M4A, OGG and FLAC up to 50 MB. Documents: TXT, PDF and DOCX up to 10 MB. You can also paste 50 to 10,000 characters of text. These are the current limits and may change.</p></div></div>
+                        </div>
+
+                        <!-- ===== Account & Billing ===== -->
+                        <div class="faq-item" data-category="billing">
+                            <button type="button" class="faq-question"><span>What is the difference between Free and Premium?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Free includes 50 image and audio analyses each month. Premium also unlocks video and document detection, higher limits, PDF reports, faster processing and priority support.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="billing">
+                            <button type="button" class="faq-question"><span>How can I upgrade my subscription?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Open the Subscription page from your dashboard, choose your currency and billing period (yearly billing saves about 17%), and select Upgrade to Premium.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="billing">
+                            <button type="button" class="faq-question"><span>Can I cancel my subscription anytime?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Yes. Cancel from the Subscription page whenever you like. Premium stays active until the end of the period you already paid for, and you can resume before it ends.</p></div></div>
+                        </div>
+
+                        <!-- ===== Privacy & Security ===== -->
+                        <div class="faq-item" data-category="privacy">
+                            <button type="button" class="faq-question"><span>Is my uploaded content private?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Please review the platform's privacy policy before uploading sensitive content. Data handling and retention details should be confirmed in the final privacy policy.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="privacy">
+                            <button type="button" class="faq-question"><span>How do I secure my account?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Use a strong, unique password and never share your login details. You can change your password in Settings under Security. Two-factor authentication is coming soon.</p></div></div>
+                        </div>
+
+                        <div class="faq-item" data-category="privacy">
+                            <button type="button" class="faq-question"><span>How do I download or delete my data?</span><i class="fa-solid fa-chevron-down"></i></button>
+                            <div class="faq-answer"><div><p>Open Settings and choose Data &amp; Privacy. You can download a copy of your data, clear your scan history, or permanently delete your account there.</p></div></div>
+                        </div>
+
+                        <div class="no-results" id="noResults" hidden>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <h3>No matching questions found</h3>
+                            <p>Try different words, or ask our team directly.</p>
+                            <button type="button" class="btn btn-primary" id="askTeamBtn"><i class="fa-regular fa-paper-plane"></i> Ask our team</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Guides -->
+            <section class="guides-section" id="guides">
+
+                <div class="section-heading">
                     <span class="section-label">LEARN MORE</span>
                     <h2>Helpful Guides</h2>
                     <p>Explore resources to get more from VeriSight AI.</p>
                 </div>
-            </div>
 
-            <div class="guides-grid">
+                <div class="guides-grid">
 
-                <article class="guide-card" id="gettingStarted">
-                    <i class="fa-solid fa-book-open"></i>
-                    <h3>Getting Started Guide</h3>
-                    <p>A simple introduction to your VeriSight AI dashboard.</p>
-                    <a href="#faq">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
+                    <article class="guide-card">
+                        <span class="guide-icon"><i class="fa-solid fa-book-open"></i></span>
+                        <h3>Getting Started Guide</h3>
+                        <p>A simple introduction to your VeriSight AI dashboard.</p>
+                        <a href="#faq" data-category="gettingStarted">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
 
-                <article class="guide-card" id="scanning">
-                    <i class="fa-solid fa-file-circle-check"></i>
-                    <h3>Understanding Detection</h3>
-                    <p>Learn about content analysis and interpreting results.</p>
-                    <a href="#faq">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
-                </article>
+                    <article class="guide-card">
+                        <span class="guide-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+                        <h3>Understanding Detection</h3>
+                        <p>Learn about content analysis and interpreting results.</p>
+                        <a href="#faq" data-category="scanning">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
 
-                <article class="guide-card" id="billing">
-                    <i class="fa-solid fa-wallet"></i>
-                    <h3>Plans & Billing</h3>
-                    <p>Understand your subscription and usage limits.</p>
-                    <a href="../subscription/subscription.html">
-                        View Plans <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </article>
+                    <article class="guide-card">
+                        <span class="guide-icon"><i class="fa-solid fa-wallet"></i></span>
+                        <h3>Plans &amp; Billing</h3>
+                        <p>Understand your subscription and usage limits.</p>
+                        <a href="../subscription/subscription.html">View Plans <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
 
-                <article class="guide-card" id="privacy">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <h3>Privacy & Security</h3>
-                    <p>Learn about account protection and data privacy.</p>
-                    <a href="../settings/settings.html">
-                        Account Settings <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </article>
+                    <article class="guide-card">
+                        <span class="guide-icon"><i class="fa-solid fa-user-shield"></i></span>
+                        <h3>Privacy &amp; Security</h3>
+                        <p>Learn about account protection and data privacy.</p>
+                        <a href="../settings/settings.html#security">Account Settings <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
+            <!-- Contact -->
+            <section class="contact-support" id="contact">
 
-        <!-- CONTACT SUPPORT -->
+                <div class="contact-info">
 
-        <section class="contact-support">
+                    <span class="section-label">NEED MORE HELP?</span>
+                    <h2>Still have questions?</h2>
+                    <p>Can't find what you're looking for? Send us a message and our support team can assist you.</p>
 
-            <div class="contact-info">
-
-                <span class="section-label">NEED MORE HELP?</span>
-
-                <h2>Still have questions?</h2>
-
-                <p>
-                    Can't find what you're looking for?
-                    Send us a message and our support team can assist you.
-                </p>
-
-                <div class="contact-detail">
-                    <i class="fa-solid fa-envelope"></i>
-                    <div>
-                        <h4>Email Support</h4>
-                        <p>Support contact coming soon</p>
+                    <div class="contact-detail">
+                        <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <div><h4>Email Support</h4><p>Support contact coming soon</p></div>
                     </div>
-                </div>
 
-                <div class="contact-detail">
-                    <i class="fa-solid fa-clock"></i>
-                    <div>
-                        <h4>Support Availability</h4>
-                        <p>Support hours will be announced soon.</p>
+                    <div class="contact-detail">
+                        <span class="contact-icon"><i class="fa-solid fa-clock"></i></span>
+                        <div><h4>Support Availability</h4><p>Support hours will be announced soon.</p></div>
                     </div>
+
                 </div>
 
-            </div>
+                <div class="support-form-wrap">
 
+                    <!-- The form -->
+                    <form class="support-form" id="supportForm" novalidate>
 
-            <form class="support-form" id="supportForm">
+                        <h3>Send us a message</h3>
 
-                <h3>Send us a message</h3>
+                        <div class="form-group">
+                            <label for="supportName">Full Name</label>
+                            <input type="text" id="supportName" placeholder="Enter your name" autocomplete="name" maxlength="80">
+                            <small class="field-error" data-for="supportName"></small>
+                        </div>
 
-                <div class="form-group">
-                    <label for="supportName">Full Name</label>
-                    <input
-                        type="text"
-                        id="supportName"
-                        placeholder="Enter your name"
-                        required
-                    >
+                        <div class="form-group">
+                            <label for="supportEmail">Email Address</label>
+                            <input type="email" id="supportEmail" placeholder="Enter your email" autocomplete="email" maxlength="120">
+                            <small class="field-error" data-for="supportEmail"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportSubject">Subject</label>
+                            <div class="select-wrap">
+                                <select id="supportSubject">
+                                    <option value="">Select a topic</option>
+                                    <option>Account Issues</option>
+                                    <option>Scanning Problems</option>
+                                    <option>Subscription &amp; Billing</option>
+                                    <option>Technical Support</option>
+                                    <option>Other</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <small class="field-error" data-for="supportSubject"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportMessage">Message</label>
+                            <textarea id="supportMessage" rows="5" placeholder="Describe how we can help..." maxlength="1000"></textarea>
+                            <div class="message-foot">
+                                <small class="field-error" data-for="supportMessage"></small>
+                                <span class="char-count" id="msgCount">0 / 1000</span>
+                            </div>
+                        </div>
+
+                        <!-- Hidden trap for spam bots. People never see or fill this. -->
+                        <div class="trap" aria-hidden="true">
+                            <label for="supportWebsite">Website</label>
+                            <input type="text" id="supportWebsite" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary send-message-btn" id="sendBtn">
+                            <span class="btn-label">Send Message <i class="fa-solid fa-paper-plane"></i></span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                        </button>
+
+                        <p class="form-status" id="formStatus" role="alert"></p>
+
+                    </form>
+
+                    <!-- After sending -->
+                    <div class="sent-panel" id="sentPanel" tabindex="-1" hidden>
+                        <div class="sent-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <h3>Message sent</h3>
+                        <p>Thanks for reaching out. We'll reply to <strong id="sentTo"></strong> as soon as we can.</p>
+                        <p class="demo-note"><i class="fa-solid fa-circle-info"></i> Demo only. Nothing was sent yet.</p>
+                        <button type="button" class="btn btn-ghost" id="sendAnother">Send another message</button>
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="supportEmail">Email Address</label>
-                    <input
-                        type="email"
-                        id="supportEmail"
-                        placeholder="Enter your email"
-                        required
-                    >
-                </div>
+            </section>
 
-                <div class="form-group">
-                    <label for="supportSubject">Subject</label>
-                    <select id="supportSubject" required>
-                        <option value="">Select a topic</option>
-                        <option>Account Issues</option>
-                        <option>Scanning Problems</option>
-                        <option>Subscription & Billing</option>
-                        <option>Technical Support</option>
-                        <option>Other</option>
-                    </select>
-                </div>
+            <footer class="support-footer">
+                <p>&copy; <span id="footYear">2026</span> VeriSight AI. All rights reserved.</p>
+                <p>Built for a more informed digital world.</p>
+            </footer>
 
-                <div class="form-group">
-                    <label for="supportMessage">Message</label>
-                    <textarea
-                        id="supportMessage"
-                        rows="5"
-                        placeholder="Describe how we can help..."
-                        required
-                    ></textarea>
-                </div>
-
-                <button type="submit" class="send-message-btn">
-                    Send Message
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-
-                <p class="form-status" id="formStatus"></p>
-
-            </form>
-
-        </section>
-
-
-        <!-- FOOTER -->
-
-        <footer class="support-footer">
-            <p>© 2026 VeriSight AI. All rights reserved.</p>
-            <p>Built for a more informed digital world.</p>
-        </footer>
-
-    </main>
+        </main>
+    </div>
 
 </div>
 
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/app-shell.js"></script>
 <script src="../../assets/js/support.js"></script>
 
 </body>
