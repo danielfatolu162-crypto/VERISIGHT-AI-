@@ -62,3 +62,27 @@
 .verify-panel .bottom-text { margin-top: 10px; }
 .small-line { font-size: 0.9rem; }
 .small-line a { font-weight: 600; }
+.message-box{
+    width:100%;
+    display:none;
+    margin-bottom:20px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.message-box.success{
+    display:block;
+    background:#eafaf1;
+    color:#0f9d58;
+    border:1px solid #0f9d58;
+}
+
+.message-box.error{
+    display:block;
+    background:#fff2f2;
+    color:#e53935;
+    border:1px solid #e53935;
+}

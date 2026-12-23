@@ -1,21 +1,14 @@
 {
-  "name": "backend",
+  "name": "verisight-backend",
   "version": "1.0.0",
-  "description": "VeriSight AI Backend",
+  "description": "Backend for VeriSight AI",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
-  "keywords": [
-    "verisight",
-    "ai",
-    "express",
-    "postgresql",
-    "authentication"
-  ],
-  "author": "Charles",
+  "author": "Daniel Fatolu",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -24,7 +17,7 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
-    "nodemailer": "^7.0.10",
+    "nodemailer": "^7.0.6",
     "pg": "^8.16.3"
   },
   "devDependencies": {

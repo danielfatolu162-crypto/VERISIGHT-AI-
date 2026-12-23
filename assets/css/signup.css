@@ -361,3 +361,31 @@ form { display: grid; gap: 13px; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.message-box{
+    display:none;
+    width:100%;
+    margin-bottom:16px;
+    padding:14px 16px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.5;
+    word-wrap:break-word;
+    box-sizing:border-box;
+}
+
+.message-box.show{
+    display:block;
+}
+
+.message-box.error{
+    background:#fff5f5;
+    border:1px solid #ef4444;
+    color:#dc2626;
+}
+
+.message-box.success{
+    background:#ecfdf3;
+    border:1px solid #22c55e;
+    color:#16a34a;
+}

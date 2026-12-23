@@ -793,3 +793,32 @@ button {
         transition: none !important;
     }
 }
+/* ================= MESSAGE BOX ================= */
+
+.message-box{
+    display:none;
+    width:100%;
+    padding:14px 16px;
+    margin-bottom:20px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.message-box.success{
+    display:block;
+    background:#eafaf1;
+    color:#16a34a;
+    border:1px solid #16a34a;
+}
+
+.message-box.error{
+    display:block;
+    background:#fff1f2;
+    color:#dc2626;
+    border:1px solid #dc2626;
+}.signin-btn:disabled{
+    opacity:.8;
+    cursor:not-allowed;
+}

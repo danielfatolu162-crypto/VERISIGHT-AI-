@@ -1,20 +1,43 @@
 // assets/js/signin.js
 
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("signinForm");
 
-    if (!form) {
-        console.error("signinForm not found.");
-        return;
+    const form = document.getElementById("signinForm");
+    const button = form.querySelector(".signin-btn");
+    const messageBox = document.getElementById("messageBox");
+
+    function showError(message) {
+        if (!messageBox) return;
+
+        messageBox.className = "message-box error";
+        messageBox.textContent = message;
+    }
+
+    function clearMessage() {
+        if (!messageBox) return;
+
+        messageBox.className = "message-box";
+        messageBox.textContent = "";
     }
 
     form.addEventListener("submit", async (e) => {
+
         e.preventDefault();
+
+        clearMessage();
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
+        // Loading state
+        button.disabled = true;
+        button.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Signing In...
+        `;
+
         try {
+
             const response = await fetch("http://localhost:5000/api/auth/login", {
                 method: "POST",
                 headers: {
@@ -29,26 +52,40 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
 
             if (data.success) {
+
                 localStorage.setItem("token", data.token);
+
                 localStorage.setItem(
-    "verisight_user",
-    JSON.stringify({
-        fullName: data.user.fullname,
-        email: data.user.email,
-        avatarUrl: ""
-    })
-);
+                    "verisight_user",
+                    JSON.stringify({
+                        fullName: data.user.fullname,
+                        email: data.user.email,
+                        avatarUrl: ""
+                    })
+                );
 
-                alert("Login successful!");
-
+                // Redirect immediately
                 window.location.href = "../dashboard/dashboard.html";
-            } else {
-                alert(data.message);
+                return;
             }
 
+            showError(data.message || "Invalid email or password.");
+
         } catch (error) {
+
             console.error(error);
-            alert("Server Error");
+
+            showError("Unable to connect to the server.");
+
         }
+
+        // Restore button
+        button.disabled = false;
+        button.innerHTML = `
+            Sign In
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
+
     });
+
 });
