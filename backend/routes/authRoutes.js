@@ -1,15 +1,19 @@
 const express = require("express");
+
 const router = express.Router();
 
+// Import Controller
 const {
     registerUser,
-    loginUser
 } = require("../controllers/authController");
 
-// Register
-router.post("/register", registerUser);
+/*
+==========================================
+Authentication Routes
+==========================================
+*/
 
-// Login
-router.post("/login", loginUser);
+// Register User
+router.post("/register", registerUser);
 
 module.exports = router;

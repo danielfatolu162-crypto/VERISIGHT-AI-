@@ -1,17 +1,19 @@
-# Environment variables
-.env
-.env.*
-
 # Dependencies
 node_modules/
 
+# Environment variables
+.env
+
 # Logs
+logs/
 *.log
-npm-debug.log*
 
 # Uploaded files
 uploads/
 
-# Operating system files
+# Operating System files
 .DS_Store
 Thumbs.db
+
+# VS Code
+.vscode/

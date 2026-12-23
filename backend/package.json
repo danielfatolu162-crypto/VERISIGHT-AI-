@@ -1,8 +1,9 @@
 {
-  "name": "verisight-ai-backend",
+  "name": "backend",
   "version": "1.0.0",
-  "description": "VeriSight AI Backend API",
+  "description": "VeriSight AI Backend",
   "main": "server.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
@@ -10,24 +11,23 @@
   "keywords": [
     "verisight",
     "ai",
-    "backend"
+    "express",
+    "postgresql",
+    "authentication"
   ],
-  "author": "",
+  "author": "Charles",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",
-    "cors": "^2.8.6",
+    "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.2.1",
-    "helmet": "^8.1.0",
+    "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
     "nodemailer": "^7.0.10",
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.10"
   }
 }
