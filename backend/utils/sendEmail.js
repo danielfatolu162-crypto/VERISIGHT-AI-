@@ -1,33 +1,29 @@
 const nodemailer = require("nodemailer");
 
-console.log("EMAIL:", process.env.EMAIL_USER);
-console.log("PASS:", process.env.EMAIL_PASS);
-
 const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
+    host: process.env.EMAIL_HOST,
+    port: Number(process.env.EMAIL_PORT),
+    secure: false,
     auth: {
         user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
+        pass: process.env.EMAIL_PASS,
+    },
 });
 
-transporter.verify(function (error, success) {
+transporter.verify((error) => {
     if (error) {
-        console.log("SMTP ERROR:");
-        console.log(error);
+        console.error("SMTP ERROR:", error);
     } else {
-        console.log("SMTP Ready");
+        console.log("✅ SMTP Connected Successfully");
     }
 });
 
 const sendEmail = async (options) => {
     await transporter.sendMail({
-        from: `"VeriSight AI" <${process.env.EMAIL_USER}>`,
+        from: process.env.EMAIL_FROM,
         to: options.email,
         subject: options.subject,
-        html: options.message
+        html: options.message,
     });
 };
 
