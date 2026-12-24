@@ -8,7 +8,7 @@
 // Configuration
 // -------------------------------
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://verisight-api-8r6g.onrender.com";
 
 // -------------------------------
 // Authentication

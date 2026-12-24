@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/auth/forgot-password",
+                "https://verisight-api-8r6g.onrender.com/api/auth/forgot-password",
                 {
                     method: "POST",
                     headers: {
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/auth/forgot-password",
+                "https://verisight-api-8r6g.onrender.com/api/auth/forgot-password",
                 {
                     method: "POST",
                     headers: {
