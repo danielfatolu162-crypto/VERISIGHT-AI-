@@ -12,11 +12,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const resendBtn = document.getElementById("resendBtn");
     const changeEmailBtn = document.getElementById("changeEmailBtn");
 
+    // Submit Button
+    const submitBtn = form.querySelector("button");
+    const originalBtn = submitBtn.innerHTML;
+
     let currentEmail = "";
+
+    // ==========================
+    // Loading Functions
+    // ==========================
+
+    function startLoading() {
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Sending Link...
+        `;
+
+    }
+
+    function stopLoading() {
+
+        submitBtn.disabled = false;
+
+        submitBtn.innerHTML = originalBtn;
+
+    }
+
+    // ==========================
+    // SEND RESET LINK
+    // ==========================
 
     form.addEventListener("submit", async (e) => {
 
         e.preventDefault();
+
+        // Prevent double click
+        if (submitBtn.disabled) return;
 
         currentEmail = document.getElementById("email").value.trim();
 
@@ -24,6 +58,8 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Please enter your email.");
             return;
         }
+
+        startLoading();
 
         try {
 
@@ -43,11 +79,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
 
             if (!response.ok) {
+
+                stopLoading();
+
                 alert(data.message);
+
                 return;
+
             }
 
-            // Save token temporarily (development only)
+            // Development only
             localStorage.setItem("resetToken", data.resetToken);
 
             sentTo.textContent = currentEmail;
@@ -57,11 +98,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             successView.focus();
 
+            submitBtn.innerHTML = `
+                <i class="fa-solid fa-check"></i>
+                Email Sent
+            `;
+
             console.log("Reset Token:", data.resetToken);
 
         } catch (error) {
 
             console.error(error);
+
+            stopLoading();
 
             alert("Server Error");
 
@@ -76,6 +124,15 @@ document.addEventListener("DOMContentLoaded", () => {
     resendBtn.addEventListener("click", async () => {
 
         if (!currentEmail) return;
+
+        resendBtn.disabled = true;
+
+        const originalResend = resendBtn.innerHTML;
+
+        resendBtn.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Sending...
+        `;
 
         try {
 
@@ -101,9 +158,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     data.resetToken
                 );
 
-                alert("A new reset link has been generated.");
+                resendBtn.innerHTML = `
+                    <i class="fa-solid fa-check"></i>
+                    Sent
+                `;
 
             } else {
+
+                resendBtn.disabled = false;
+                resendBtn.innerHTML = originalResend;
 
                 alert(data.message);
 
@@ -112,6 +175,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
 
             console.error(error);
+
+            resendBtn.disabled = false;
+            resendBtn.innerHTML = originalResend;
 
             alert("Server Error");
 
@@ -127,6 +193,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         successView.hidden = true;
         formView.hidden = false;
+
+        stopLoading();
 
         document.getElementById("email").focus();
 

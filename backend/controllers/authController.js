@@ -1,3 +1,4 @@
+const otpGenerator = require("otp-generator");
 const crypto = require("crypto");
 const sendEmail = require("../utils/sendEmail");
 const pool = require("../config/db");
@@ -30,13 +31,79 @@ const registerUser = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const newUser = await pool.query(
-            `INSERT INTO users (fullname, email, password)
-             VALUES ($1, $2, $3)
-             RETURNING id, fullname, email`,
-            [fullname, email, hashedPassword]
-        );
+        const otp = otpGenerator.generate(6, {
+    upperCaseAlphabets: false,
+    lowerCaseAlphabets: false,
+    specialChars: false
+});
 
+const otpExpire = new Date(Date.now() + 10 * 60 * 1000);
+
+      const newUser = await pool.query(
+    `
+    INSERT INTO users
+    (
+        fullname,
+        email,
+        password,
+        otp,
+        otp_expire,
+        is_verified
+    )
+    VALUES
+    (
+        $1,
+        $2,
+        $3,
+        $4,
+        $5,
+        false
+    )
+    RETURNING
+        id,
+        fullname,
+        email
+    `,
+    [
+        fullname,
+        email,
+        hashedPassword,
+        otp,
+        otpExpire
+    ]
+);
+
+await sendEmail({
+    email,
+    subject: "Verify Your VeriSight AI Account",
+    message: `
+        <div style="font-family:Arial,sans-serif;padding:20px;">
+            <h2>Welcome to VeriSight AI 👋</h2>
+
+            <p>Thank you for creating your account.</p>
+
+            <p>Your verification code is:</p>
+
+            <div style="
+                font-size:36px;
+                font-weight:bold;
+                letter-spacing:8px;
+                color:#1E88E5;
+                margin:25px 0;
+            ">
+                ${otp}
+            </div>
+
+            <p>This code will expire in <strong>10 minutes</strong>.</p>
+
+            <p>If you didn't create this account, you can safely ignore this email.</p>
+
+            <br>
+
+            <p>— VeriSight AI Team</p>
+        </div>
+    `
+});
         return res.status(201).json({
             success: true,
             message: "Registration successful!",
@@ -78,6 +145,13 @@ const loginUser = async (req, res) => {
         }
 
         const user = result.rows[0];
+
+        if (!user.is_verified) {
+    return res.status(403).json({
+        success: false,
+        message: "Please verify your email before signing in."
+    });
+}
 
         const passwordMatch = await bcrypt.compare(password, user.password);
 
@@ -185,14 +259,69 @@ const forgotPassword = async (req, res) => {
         console.error("Forgot Password Error:");
         console.error(error);
 
-        return res.status(500).json({
+               return res.status(500).json({
             success: false,
-            error: error.message,
-            stack: error.stack
+            message: "Server error."
         });
     }
 };
 
+// ================= VERIFY OTP =================
+const verifyOTP = async (req, res) => {
+
+    try {
+
+        const { email, otp } = req.body;
+
+        if (!email || !otp) {
+            return res.status(400).json({
+                success: false,
+                message: "Email and OTP are required."
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT * FROM users
+             WHERE email = $1
+             AND otp = $2
+             AND otp_expire > NOW()`,
+            [email, otp]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired OTP."
+            });
+        }
+
+        await pool.query(
+            `UPDATE users
+             SET
+                is_verified = true,
+                otp = NULL,
+                otp_expire = NULL
+             WHERE email = $1`,
+            [email]
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Email verified successfully."
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error."
+        });
+
+    }
+
+};
 // ================= RESET PASSWORD =================
 const resetPassword = async (req, res) => {
     try {
@@ -204,6 +333,7 @@ const resetPassword = async (req, res) => {
                 message: "Token and password are required."
             });
         }
+    
 
         // Find user with valid token
         const result = await pool.query(
@@ -249,5 +379,6 @@ module.exports = {
     registerUser,
     loginUser,
     forgotPassword,
-    resetPassword
+    resetPassword,
+    verifyOTP
 };

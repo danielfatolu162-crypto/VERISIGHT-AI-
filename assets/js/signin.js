@@ -6,6 +6,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const button = form.querySelector(".signin-btn");
     const messageBox = document.getElementById("messageBox");
 
+    // -----------------------------
+    // Reset button
+    // -----------------------------
+    function stopLoading() {
+        button.disabled = false;
+        button.innerHTML = `
+            Sign In
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
+    }
+
+    // Make sure button is normal whenever page opens
+    stopLoading();
+
+    // -----------------------------
+    // Show Error
+    // -----------------------------
     function showError(message) {
         if (!messageBox) return;
 
@@ -13,6 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
         messageBox.textContent = message;
     }
 
+    // -----------------------------
+    // Clear Message
+    // -----------------------------
     function clearMessage() {
         if (!messageBox) return;
 
@@ -20,6 +40,18 @@ document.addEventListener("DOMContentLoaded", () => {
         messageBox.textContent = "";
     }
 
+    // -----------------------------
+    // If page is restored from Back button
+    // -----------------------------
+    window.addEventListener("pageshow", () => {
+        stopLoading();
+        form.reset();
+        clearMessage();
+    });
+
+    // -----------------------------
+    // Sign In
+    // -----------------------------
     form.addEventListener("submit", async (e) => {
 
         e.preventDefault();
@@ -29,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
 
-        // Loading state
         button.disabled = true;
         button.innerHTML = `
             <i class="fa-solid fa-spinner fa-spin"></i>
@@ -64,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     })
                 );
 
-                // Redirect immediately
                 window.location.href = "../dashboard/dashboard.html";
                 return;
             }
@@ -79,12 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Restore button
-        button.disabled = false;
-        button.innerHTML = `
-            Sign In
-            <i class="fa-solid fa-arrow-right"></i>
-        `;
+        stopLoading();
 
     });
 

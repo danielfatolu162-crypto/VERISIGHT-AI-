@@ -52,116 +52,198 @@
 
     </section>
 
-    <!-- RIGHT SIDE -->
-    <section class="auth-right">
-     
-<div id="messageBox" class="message-box"></div>
+   <!-- RIGHT SIDE -->
+<section class="auth-right">
 
-<form id="signupForm" novalidate>
+    <div class="auth-card">
 
-        <div class="auth-card">
-  <header class="card-header">
-    <h2>Create Account</h2>
-    <p>Enter your details to get started</p>
-</header>
+        <header class="card-header">
+            <h2>Create Account</h2>
+            <p>Enter your details to get started</p>
+        </header>
 
-<div id="messageBox" class="message-box"></div>
+        <div id="messageBox" class="message-box"></div>
 
-<form id="signupForm">
+        <form id="signupForm" novalidate>
 
-                <!-- Full name -->
-                <div class="input-group">
-                    <label for="fullName">Full Name</label>
-                    <div class="field">
-                        <i class="fa-regular fa-user field-icon"></i>
-                        <input type="text" id="fullName" name="fullName"
-                               placeholder="Enter your full name"
-                               autocomplete="name" required>
-                    </div>
-                    <small class="error-msg" aria-live="polite"></small>
+            <!-- Full Name -->
+            <div class="input-group">
+                <label for="fullName">Full Name</label>
+
+                <div class="field">
+                    <i class="fa-regular fa-user field-icon"></i>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
                 </div>
 
-                <!-- Email -->
-                <div class="input-group">
-                    <label for="email">Email Address</label>
-                    <div class="field">
-                        <i class="fa-regular fa-envelope field-icon"></i>
-                        <input type="email" id="email" name="email"
-                               placeholder="you@example.com"
-                               autocomplete="email" required>
-                    </div>
-                    <small class="error-msg" aria-live="polite"></small>
-                </div>
-
-                <!-- Password -->
-                <div class="input-group">
-                    <label for="password">Password</label>
-                    <div class="field">
-                        <i class="fa-solid fa-lock field-icon"></i>
-                        <input type="password" id="password" name="password"
-                               placeholder="Create a password"
-                               autocomplete="new-password" required>
-                        <button type="button" class="toggle-password" aria-label="Show password">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-                    </div>
-                    <div class="strength-row" aria-hidden="true">
-                        <div class="strength"><span></span><span></span><span></span><span></span></div>
-                        <small class="strength-text"></small>
-                    </div>
-                    <small class="error-msg" aria-live="polite"></small>
-                </div>
-
-                <!-- Confirm password -->
-                <div class="input-group">
-                    <label for="confirmPassword">Confirm Password</label>
-                    <div class="field">
-                        <i class="fa-solid fa-lock field-icon"></i>
-                        <input type="password" id="confirmPassword" name="confirmPassword"
-                               placeholder="Confirm your password"
-                               autocomplete="new-password" required>
-                        <button type="button" class="toggle-password" aria-label="Show password">
-                            <i class="fa-regular fa-eye"></i>
-                        </button>
-                    </div>
-                    <small class="error-msg" aria-live="polite"></small>
-                </div>
-
-                <!-- Terms -->
-                <div class="input-group">
-                    <label class="checkbox">
-                        <input type="checkbox" id="terms" required>
-                        <span class="checkmark"></span>
-                        <span>I agree to the <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></span>
-                    </label>
-                    <small class="error-msg" aria-live="polite"></small>
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    <span class="btn-label">Create Account <i class="fa-solid fa-arrow-right"></i></span>
-                    <span class="btn-spinner" aria-hidden="true"></span>
-                </button>
-
-            </form>
-
-            <div class="divider"><span>or continue with</span></div>
-
-            <div class="social-row">
-                <button type="button" class="social-btn" data-provider="Google">
-                    <i class="fa-brands fa-google"></i> Google
-                </button>
-                <button type="button" class="social-btn" data-provider="Apple">
-                    <i class="fa-brands fa-apple"></i> Apple
-                </button>
+                <small class="error-msg" aria-live="polite"></small>
             </div>
 
-            <p class="bottom-text">
-                Already have an account? <a href="signin.html">Sign In</a>
-            </p>
+            <!-- Email -->
+            <div class="input-group">
+                <label for="email">Email Address</label>
+
+                <div class="field">
+                    <i class="fa-regular fa-envelope field-icon"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <small class="error-msg" aria-live="polite"></small>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="field">
+                    <i class="fa-solid fa-lock field-icon"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="strength-row" aria-hidden="true">
+                    <div class="strength">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <small class="strength-text"></small>
+                </div>
+
+                <small class="error-msg" aria-live="polite"></small>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="field">
+                    <i class="fa-solid fa-lock field-icon"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <small class="error-msg" aria-live="polite"></small>
+            </div>
+
+            <!-- Terms -->
+            <div class="input-group">
+                <label class="checkbox">
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <span class="checkmark"></span>
+
+                    <span>
+                        I agree to the
+                        <a href="#">Terms</a>
+                        &
+                        <a href="#">Privacy Policy</a>
+                    </span>
+                </label>
+
+                <small class="error-msg" aria-live="polite"></small>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn">
+                <span class="btn-label">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+                <span
+                    class="btn-spinner"
+                    aria-hidden="true"
+                ></span>
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>or continue with</span>
+        </div>
+
+        <div class="social-row">
+
+            <button
+                type="button"
+                class="social-btn"
+                data-provider="Google"
+            >
+                <i class="fa-brands fa-google"></i>
+                Google
+            </button>
+
+            <button
+                type="button"
+                class="social-btn"
+                data-provider="Apple"
+            >
+                <i class="fa-brands fa-apple"></i>
+                Apple
+            </button>
 
         </div>
 
-    </section>
+        <p class="bottom-text">
+            Already have an account?
+            <a href="signin.html">Sign In</a>
+        </p>
+
+    </div>
+
+</section>
 
 </main>
 

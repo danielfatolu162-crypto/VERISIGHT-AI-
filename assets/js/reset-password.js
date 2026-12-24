@@ -1,47 +1,110 @@
-const form = document.getElementById("resetPasswordForm");
+// assets/js/reset-password.js
 
-form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+document.addEventListener("DOMContentLoaded", () => {
 
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    const form = document.getElementById("resetPasswordForm");
+    const button = document.querySelector(".signin-btn");
 
-    if (password !== confirmPassword) {
-        alert("Passwords do not match.");
+    if (!form || !button) {
+        console.error("Form or button not found.");
         return;
     }
 
-    // Get token from URL
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("token");
+    const originalButton = button.innerHTML;
 
-    try {
-        const response = await fetch(
-            "http://localhost:5000/api/auth/reset-password",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    token,
-                    password
-                })
-            }
-        );
+    // ==========================
+    // Loading Functions
+    // ==========================
+    function startLoading() {
 
-        const data = await response.json();
+        button.disabled = true;
 
-        if (data.success) {
-            alert("Password reset successful!");
+        button.innerHTML = `
+            <span>
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Resetting Password...
+            </span>
+        `;
 
-            window.location.href = "signin.html";
-        } else {
-            alert(data.message);
+    }
+
+    function stopLoading() {
+
+        button.disabled = false;
+
+        button.innerHTML = originalButton;
+
+    }
+
+    // Reset button when page loads
+    stopLoading();
+
+    // Reset button if user returns with browser Back button
+    window.addEventListener("pageshow", () => {
+        stopLoading();
+    });
+
+    // ==========================
+    // Submit Form
+    // ==========================
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return;
         }
 
-    } catch (err) {
-        console.error(err);
-        alert("Server Error");
-    }
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+
+        startLoading();
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/auth/reset-password",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        token,
+                        password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+
+                alert("Password reset successful!");
+
+                window.location.href = "signin.html";
+                return;
+
+            }
+
+            stopLoading();
+
+            alert(data.message || "Unable to reset password.");
+
+        } catch (error) {
+
+            console.error(error);
+
+            stopLoading();
+
+            alert("Server Error");
+
+        }
+
+    });
+
 });

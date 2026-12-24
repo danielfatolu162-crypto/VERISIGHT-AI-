@@ -5,11 +5,13 @@ const {
     registerUser,
     loginUser,
     forgotPassword,
-    resetPassword
+    resetPassword,
+    verifyOTP
 } = require("../controllers/authController");
 
 // Register
 router.post("/register", registerUser);
+router.post("/verify-otp", verifyOTP);
 
 // Login
 router.post("/login", loginUser);
