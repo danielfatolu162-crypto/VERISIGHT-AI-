@@ -19,12 +19,25 @@ transporter.verify((error) => {
 });
 
 const sendEmail = async (options) => {
-    await transporter.sendMail({
-        from: process.env.EMAIL_FROM,
-        to: options.email,
-        subject: options.subject,
-        html: options.message,
-    });
+    try {
+        const info = await transporter.sendMail({
+            from: process.env.EMAIL_FROM,
+            to: options.email,
+            subject: options.subject,
+            html: options.message,
+        });
+
+        console.log("✅ Email Sent!");
+        console.log(info);
+
+        return info;
+
+    } catch (err) {
+        console.error("❌ EMAIL ERROR");
+        console.error(err);
+
+        throw err;
+    }
 };
 
 module.exports = sendEmail;

@@ -1,6 +1,8 @@
 require("./config/db");
 require("dotenv").config();
 
+require("./utils/sendEmail");
+
 const express = require("express");
 const cors = require("cors");
 
